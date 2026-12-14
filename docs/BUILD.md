@@ -1,38 +1,44 @@
 # Building Sierra S2
 
-[Instalación](../README.md) · [Installation](EN.md) · [Setup tool](../port/switch2/setup/README.md)
+[Installation](../README.md) · [SD setup](../port/switch2/setup/README.md) · [Loader tests](../port/switch2/tests/mods/README.md)
 
-## Target and dependencies
+These instructions build the native ARM64 homebrew application for Nintendo Switch 2. You can compile the application and run the synthetic tests without game files. To play, [prepare your SD card](../port/switch2/setup/README.md) with your own PC game data.
 
-The release target is ARM64 Switch 2 homebrew. Use Linux or WSL with Git, CMake, Ninja, Python 3.9+, devkitA64, the Switch 2 build of libounce, nacptool and elf2nro. The tested toolchain used GCC 15.2.0. Export DEVKITPRO pointing to an SDK installation containing `libounce/cmake/Switch2.cmake`.
+## Prerequisites
 
-The CMake configuration expects the Switch 2 platform libraries and compatible portlibs for SDL2, EGL/GLES, OpenAL Soft, Ogg, Vorbis, FFmpeg, dav1d, bzip2 and zlib. Some headers and libraries use the `portlibs/switch` fallback. See [the target definitions](../port/linux/CMakeLists.txt) for exact discovery rules. The SDK and system libraries are separate requirements.
+- Linux or WSL with Git, Bash, CMake, Ninja and Python 3.9 or later.
+- devkitA64, the Switch 2 build of libounce, `nacptool` and `elf2nro`. The tested toolchain used GCC 15.2.0. Your SDK directory must contain `libounce/cmake/Switch2.cmake`.
+- Switch 2 platform libraries and compatible portlibs for SDL2, EGL/GLES, OpenAL Soft, Ogg, Vorbis, FFmpeg, dav1d, bzip2 and zlib. Some headers and libraries use the `portlibs/switch` fallback. See the [CMake target definitions](../port/linux/CMakeLists.txt) for the search paths.
 
-From the repository root, using a fresh build directory
+Install the SDK and system libraries separately. Run the commands below from the repository root.
+
+## Build the application
+
+Set `DEVKITPRO` to your SDK directory and start with a fresh build directory.
 
 ```sh
 export DEVKITPRO=/opt/devkitpro
-JOBS=6 bash port/switch2/compilar.sh
+JOBS=6 bash port/switch2/build.sh
 ```
 
-The build produces `build-sierra/switch/SierraSA/SierraSA.nro`. The build script checks the OUN0 platform ID, segments, ELF symbols, NACP and embedded JPEG. It requires no retail data. If you change SDK, version or icon, choose a new output directory by passing its absolute path to the script.
+The script verifies the OUN0 platform ID, segments, ELF symbols, NACP metadata and embedded JPEG. It writes the application to `build-sierra/switch/SierraSA/SierraSA.nro`.
 
-To prepare your card from this build, follow the [setup instructions](../port/switch2/setup/README.md) and add `--nro build-sierra/switch/SierraSA/SierraSA.nro` to the command.
+To use this build with the [command-line setup tool](../port/switch2/setup/README.md), add `--nro build-sierra/switch/SierraSA/SierraSA.nro` to your setup command. If you change SDKs, versions or icons, pass a fresh absolute build path to the script, for example `bash port/switch2/build.sh "$PWD/build-sierra-new"`.
 
-## Optional PS2 conversion
+## Build the optional PS2 converter
 
-To rebuild the standalone converter, use a modern GCC and G++ with CMake and Ninja. Windows cross-compilation uses MinGW-w64 POSIX. Source dependencies and attribution are in [convert](../port/switch2/convert/README.md).
+[Sierra RW](../port/switch2/convert/README.md) runs on your computer. It requires GCC, G++, CMake and Ninja. Cross-compiling for Windows also requires the POSIX variant of MinGW-w64. Choose the command for the computer that will run setup.
 
 ```sh
 bash port/switch2/convert/build.sh linux "$PWD/build-converter"
 bash port/switch2/convert/build.sh windows "$PWD/build-converter"
 ```
 
-Pass `--converter` with the resulting executable to the preparer. Conversion runs locally on the computer. The game uses the directory fingerprints in `port/linux/platform/SierraEditionIndex.h` to speed up startup. Those hashes contain no textures, meshes or lighting data. The fallback scans unrecognized directories. See [loader tests](../port/switch2/tests/mods/README.md).
+Pass `--converter` followed by the path to `sierra-rw` or `sierra-rw.exe` when running setup. The game recognises converted IMG directory tables using the hashes in [SierraEditionIndex.h](../port/linux/platform/SierraEditionIndex.h) to speed up startup. The header contains metadata only. Sierra scans unrecognised tables on first use.
 
-## Verification
+## Run the tests
 
-Run the following on Linux. These tests use synthetic fixtures and a host C++ compiler. The controls test also compiles actual game input code.
+These checks use synthetic data and a host C++ compiler on Linux. The controls suite also compiles the game's input code.
 
 ```sh
 python3 -B port/switch2/setup/test_prepare.py
@@ -45,9 +51,15 @@ c++ -std=c++98 -O2 port/switch2/tests/save_recovery.cpp -o /tmp/sierra-save-test
 /tmp/sierra-save-test
 ```
 
-With the console toolchain configured, append `--switch2` to the camera and mods test commands for module compilation checks. On a private prepared installation you can run `python3 port/switch2/tests/mods/index.py --check /path/to/switch/SierraSA` for a full read audit.
+With the console toolchain configured, append `--switch2` to the camera and mods test commands to compile the corresponding modules for the target.
 
-The 0.4.0 build was cross-compiled for Switch 2. Desktop checks covered the menu, virtual controller, mod selection and the PC/PS2 HD loading paths. Final camera feel and vehicle control on physical Switch 2 hardware remain to be tested.
+If you have a prepared PS2 HD installation, check every packed asset against the compiled index with the following command. Replace the sample path with your local game folder.
+
+```sh
+python3 -B port/switch2/tests/mods/index.py --check /path/to/switch/SierraSA
+```
+
+Desktop checks cover the menus, virtual controller, mod selection and the PC and PS2 HD loading paths. Camera feel and vehicle controls still need confirmation on physical Switch 2 hardware.
 
 ## Source layout
 

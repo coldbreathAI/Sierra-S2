@@ -1,4 +1,8 @@
 # Personal game files, prepared cards, archives, local profiles and save data
+/Ready-for-SD*/
+/Input/
+/Work/
+# Also protect local folders made by earlier versions
 /Listo-SD*/
 /Entrada/
 /Trabajo/
@@ -8,7 +12,6 @@
 /switch/SierraSA/*
 !/switch/SierraSA/mods/
 /switch/SierraSA/mods/*
-!/switch/SierraSA/mods/LEEME.txt
 !/switch/SierraSA/mods/README.txt
 *.iso
 *.img

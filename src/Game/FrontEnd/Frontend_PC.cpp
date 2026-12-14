@@ -865,7 +865,7 @@ bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight, bool8 EnterMenuOption)
 // The ports' languages (docs/linux-port.md#languages, not PC's). PC 1.0's US exe offers English and Spanish only
 // (aScreens's language screen), though the code above and CText::Load handle all five; its files have american.gxt
 // and spanish.gxt only. The European release's french.gxt, german.gxt and italian.gxt are the player's to copy into
-// text\. Keep the first entry's position and Back last. Switch 2 prefers Spanish
+// text\. Keep the first entry's position and Back last. Switch 2 starts in English
 // on a new profile. gta_sa.set's saved language, read after this, wins when installed.
 static bool8 LanguageTextExists(int32 Language)
 {
@@ -890,19 +890,18 @@ void InitialiseLanguages(int32 SystemLanguage)
     static sMenuEntry Back = pEntries[2];
     int32 NumEntries = 0;
     int32 Preferred = LANGUAGE_ENGLISH;
-#if defined(__SWITCH2__) || defined(SIERRA_SPANISH)
-    // Text only. Leave the keyboard layout and the movies' locale alone.
+#if defined(__SWITCH2__)
+    // This only affects text on first launch. Leave the keyboard and movie locales alone.
+    SystemLanguage = LANGUAGE_ENGLISH;
+#elif defined(SIERRA_SPANISH)
     SystemLanguage = LANGUAGE_SPANISH;
 #endif
-    for (int32 i = LANGUAGE_ENGLISH; i <= LANGUAGE_SPANISH; i++)
+    for (int32 Language = LANGUAGE_ENGLISH; Language <= LANGUAGE_SPANISH; Language++)
     {
 #if defined(__SWITCH2__) || defined(SIERRA_SPANISH)
-        // Put Spanish first, without changing the order of the other installed languages.
-        int32 Language = i == LANGUAGE_ENGLISH ? LANGUAGE_SPANISH : i - 1;
         if (!LanguageTextExists(Language))
             continue;
 #else
-        int32 Language = i;
         if (Language != LANGUAGE_ENGLISH && !LanguageTextExists(Language))
             continue;
 #endif

@@ -448,12 +448,12 @@ void SierraMissingFile(const char *file)
     PadState pad;
     padInitializeDefault(&pad);
     printf("\n\n    GTA SAN ANDREAS     /     SIERRA S2\n\n");
-    if (file) printf("    No se puede abrir %s\n\n", file);
-    else printf("    Error al iniciar. Consulta user/sierra.log y stderr.txt.\n\n");
-    printf("    Comprueba que has copiado la carpeta switch completa.\n");
-    printf("    Los archivos deben estar en /switch/SierraSA/\n");
-    printf("    Las partidas de la carpeta user se conservan.\n\n");
-    printf("    Pulsa B o + para salir.\n");
+    if (file) printf("    Could not open %s\n\n", file);
+    else printf("    Startup failed. Check user/sierra.log and stderr.txt.\n\n");
+    printf("    Copy the entire switch folder to the root of your SD card.\n");
+    printf("    Make sure your game files are in /switch/SierraSA/\n");
+    printf("    Keep the user folder. It contains your saved games.\n\n");
+    printf("    Press B or + to exit.\n");
     while (appletMainLoop()) {
         padUpdate(&pad);
         if (padGetButtonsDown(&pad) & (HidNpadButton_B | HidNpadButton_Plus)) break;

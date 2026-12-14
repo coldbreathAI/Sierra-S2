@@ -1,52 +1,72 @@
-# Sierra · Comprobar la edición visual
+# Testing the Sierra visual profiles and mod loader
 
-Ejecuta los comandos desde la raíz de la fuente. El primer test genera sus propios datos en un directorio temporal, usa los lectores de archivos y el hilo de CD reales y limpia su trabajo al terminar. En Linux necesita Bash y Clang o GCC. Con devkitA64 y libounce disponibles, exporta DEVKITPRO y añade la opción de compilación cruzada.
+Run these commands from the repository root on Linux. For player instructions, see the [mod guide](../../../../docs/MODS.md).
 
-```bash
+## Run the synthetic tests
+
+The host suite generates temporary game data, exercises the game's file readers and CD streaming thread, then removes the temporary directory. It requires Bash and Clang or GCC.
+
+```sh
 bash port/switch2/tests/mods/run.sh
+```
+
+With devkitA64 and libounce available, set `DEVKITPRO` to your SDK directory and add `--switch2` to compile the production modules for AArch64 as well.
+
+```sh
 bash port/switch2/tests/mods/run.sh --switch2
 ```
 
-Para comprobar un conjunto de archivos ya convertidos, indica la carpeta que contiene los datos de PC y la subcarpeta `editions/ps2`. La prueba usa un directorio de usuario temporal. El juego y las partidas del usuario permanecen intactos.
+## Inspect a prepared installation
 
-```bash
-bash port/switch2/tests/mods/inspect.sh /ruta/al/juego
-bash port/switch2/tests/mods/inspect.sh --all /ruta/al/juego
+Pass the game folder containing the PC data and `editions/ps2/`. The inspector uses a temporary user directory for settings and caches. It leaves the game and your saves untouched.
+
+```sh
+bash port/switch2/tests/mods/inspect.sh /path/to/switch/SierraSA
+bash port/switch2/tests/mods/inspect.sh --all /path/to/switch/SierraSA
 ```
 
-La primera variante comprueba las tablas y enumera rechazos. `--all` también pide cada recurso empaquetado a `ReadAsset` y compara los bytes entregados con el archivo de la edición, incluidos los sectores de relleno. Comprueba los enlaces del directorio virtual y mantiene la cantidad original de entradas de PLAYER. Esta prueba verifica la lectura de recursos. La apariencia de los modelos y la estabilidad del juego necesitan pruebas de ejecución.
+The first command checks the directory tables and lists rejected entries. With `--all`, the inspector requests each packed asset through `ReadAsset` and compares its bytes, including sector padding, with the corresponding entry in the converted archive. It checks virtual directory mappings and verifies that PLAYER retains the original entry count. Check model appearance and stability separately in the running game.
 
-## Índice integrado en la aplicación
+## Verify or regenerate the built-in index
 
-Con los cuatro IMG terminados, genera la cabecera y comprueba el resultado antes de compilar el juego.
+To audit an installation against the existing [SierraEditionIndex.h](../../../linux/platform/SierraEditionIndex.h), run the read-only check.
 
-```bash
-python3 port/switch2/tests/mods/index.py /ruta/al/juego
-python3 port/switch2/tests/mods/index.py --check /ruta/al/juego
+```sh
+python3 -B port/switch2/tests/mods/index.py --check /path/to/switch/SierraSA
 ```
 
-El primer comando compila un lector temporal sin el índice integrado y ejecuta una comprobación completa. Exige que todos los registros hayan sido leídos correctamente, sin archivos ocultos por otras sustituciones. Si el conjunto cambia durante la lectura, se cancela la generación. Solo se actualiza `port/linux/platform/SierraEditionIndex.h`. El segundo comando prueba la cabecera generada y verifica que se activa el índice integrado en los cuatro archivos.
+If you are building a new index, finish all four IMG archives first. Run the generator, then verify the resulting header before compiling the game.
 
-La cabecera identifica cada directorio mediante su cantidad de registros, tamaño de imagen en sectores y SHA-256 de los registros VER2. Los datos de imagen y los nombres de sus recursos quedan fuera de la cabecera. La coincidencia evita recorrer los datos completos al arrancar. La huella cubre el directorio, por lo que un cambio en el contenido que conserve la tabla puede mantener el mismo recuento inicial. Sierra valida de nuevo el formato de cada recurso del IMG cuando se solicita y utiliza los sectores de PC si falla.
+```sh
+python3 -B port/switch2/tests/mods/index.py /path/to/switch/SierraSA
+python3 -B port/switch2/tests/mods/index.py --check /path/to/switch/SierraSA
+```
 
-Para otros directorios se aplica el examen habitual. En imágenes de al menos 8 MiB con fecha disponible se guarda un índice local regenerable en `user/Sierra-<imagen>.idx`. El índice solo contiene metadatos de identificación y resultados de comprobación. Las rutas y posiciones siempre proceden de las tablas actuales. Un perfil con recursos modificados puede requerir más tiempo en su primer inicio.
+The generator builds a temporary reader with the built-in index disabled. Every record must pass a full read with no other replacement taking priority. The generator stops if the archives change during the audit. It updates only `port/linux/platform/SierraEditionIndex.h`. The verification step confirms that the reader selects the compiled index for all four archives.
 
-## Rutas y compatibilidad
+For each archive the header stores the record count, size in sectors and SHA-256 digest of the VER2 directory records. It omits asset names and payloads. A matching directory lets Sierra skip the full startup scan. Changing an asset without changing its directory record can leave the initial counts unchanged. Sierra checks the format again at read time and falls back to the PC sectors if the asset fails.
 
-La edición se monta al arrancar el perfil 2. La selección de otro perfil o los cambios en los paquetes se aplican al reiniciar. El marcador vacío `mods/DISABLE` anula edición y mods sin borrar las preferencias.
+Sierra scans unrecognised tables on startup. If an archive is at least 8 MiB and has a timestamp, Sierra can cache a rebuildable index in `user/Sierra-<archive>.idx`. It stores identifiers and validation results. Paths and offsets always come from the current tables. The first launch after replacing assets can take longer.
 
-| Ubicación bajo `editions/ps2` | Contenido |
-| --- | --- |
-| `models/gta3.img`, `models/gta_int.img`, `models/cutscene.img` | Sustituciones TXD y DFF compatibles con PC, por nombre existente |
-| `models/player.img` | TXD dentro del límite de memoria y DFF de ropa con tres clumps y la misma cantidad de sectores que el original de PC |
-| `models/gta3/`, `models/gta_int/`, `models/cutscene/`, `models/player/` | Archivos sueltos con la misma política que su imagen correspondiente |
-| `models/` y subdirectorios | Diccionarios TXD externos existentes, con su ruta original |
-| `data/timecyc.dat` | Tabla de 23 climas y ocho muestras por clima, según el lector del juego |
+## Paths and precedence
 
-La prioridad, de mayor a menor, es la selección de mods de usuario, los archivos sueltos de la edición, sus imágenes y los originales de PC. Los nombres se comparan sin distinguir mayúsculas ASCII. Un destino compartido por archivos sueltos y empaquetados cuenta una sola vez. Las cifras indican recursos compatibles instalados, también cuando el perfil activo es otro. Se señala una edición parcial si hubo rechazos o falta alguna de las clases de texturas, modelos o iluminación.
+Profile 2 mounts the converted edition at startup. Restart the game to change the mounted edition or apply a new pack selection. An empty `mods/DISABLE` file bypasses both mods and PS2 HD while retaining saved preferences.
 
-Cada imagen es VER2 parcial, con sectores de 2048 bytes, nombres terminados en cero de hasta 23 bytes, tamaño en sectores y `realSize` cero. Los registros deben ser únicos, no solaparse y tener un destino existente en la imagen de PC correspondiente. Se permiten hasta 65.536 registros por imagen y 16 MiB por recurso. Los archivos sueltos de edición tienen un presupuesto de 32.768 entradas recorridas, contando las carpetas. `anim/cuts.img` no forma parte del montaje.
+| Path under `editions/ps2/` | Accepted content |
+|---|---|
+| `models/gta3.img`, `models/gta_int.img`, `models/cutscene.img` | PC-compatible TXD and DFF replacements matching existing entry names |
+| `models/player.img` | TXD files within the memory limit and clothing DFFs with three clumps and the original PC sector count |
+| `models/gta3/`, `models/gta_int/`, `models/cutscene/`, `models/player/` | Loose files subject to the same checks as their corresponding archive |
+| `models/` and its subdirectories | External TXD dictionaries matching an existing path |
+| `data/timecyc.dat` | A table with 23 weather types and eight samples per type |
 
-El lector admite TXD para PC con raster D3D9 BGRA, BGRX o DXT1/3/5 y un subconjunto D3D8 sin comprimir. Comprueba cada nivel de textura. En GTA3, GTA_INT y CUTSCENE, cada DFF debe contener un único clump de PC con geometrías genéricas y puede incluir un diccionario UV previo. Se comprueba cada luz, incluidas su referencia de frame, sus propiedades y sus extensiones. Las cámaras quedan excluidas.
+The loader checks enabled user mods first, then loose edition files, packed edition files and finally PC originals. ASCII names are case-insensitive. Targets shared by loose and packed replacements count once. Counts include compatible installed assets even when a different profile is active. The loader flags a partial edition if it rejects a file or if textures, models or lighting are missing.
 
-En PLAYER se requieren tres clumps genéricos consecutivos y solo se permiten ceros como relleno final. La sustitución de ropa conserva la dirección y el tamaño en sectores del DFF original. El lector descarta las direcciones compartidas por más de una entrada. Los formatos nativos de PS2 se descartan. La herramienta de conversión se utiliza fuera de la consola.
+## Archive and file requirements
+
+- **IMG** — Each partial VER2 archive uses 2,048-byte sectors. Records require a unique, null-terminated name of up to 23 bytes, a size in sectors and a zero `realSize`. Records must occupy non-overlapping sectors and match existing entries in the corresponding PC archive. Limits are 65,536 entries per archive and 16 MiB per asset. The loose edition scan allows 32,768 entries, including directories. The loader excludes `anim/cuts.img`.
+- **TXD** — The reader accepts PC D3D9 rasters in BGRA, BGRX, DXT1, DXT3 or DXT5 and a subset of uncompressed D3D8 rasters. It validates every texture level.
+- **GTA3, GTA_INT and CUTSCENE models** — A DFF must contain one PC clump with generic geometry. A UV dictionary may precede the clump. The loader checks each light's frame reference, properties and extensions. Cameras are unsupported.
+- **PLAYER models** — Require three consecutive generic clumps and only zero bytes as trailing padding. Clothing replacements retain the original DFF's address and sector count. The reader rejects addresses shared by multiple entries.
+
+The game rejects native PS2 formats. Run the [converter](../../convert/README.md) on your computer before testing the installation.

@@ -2332,7 +2332,7 @@ int main(int argc, char **argv)
     CMemoryMgr::Shutdown();
 #ifdef __SWITCH__
     if (startupError) {
-        PortSwitchLog("[Boot] Error de inicializacion. Revisar audio y archivos de datos.");
+        PortSwitchLog("[Boot] Startup failed. Check the audio and game data files.");
 #ifdef __SWITCH2__
         SierraMissingFile(NULL);
 #endif

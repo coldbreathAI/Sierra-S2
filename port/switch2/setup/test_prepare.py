@@ -19,8 +19,8 @@ class PackageTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.pc = self.root / "PC limpio"
-        self.out = self.root / "Instalación"
+        self.pc = self.root / "Clean PC install"
+        self.out = self.root / "Output \u2606"
         self.nro = self.root / "sample.nro"
         header = bytearray(4096)
         struct.pack_into("<I", header, 4, 240)
@@ -41,6 +41,28 @@ class PackageTests(unittest.TestCase):
                 patch.object(prepare, "RELEASE", self.root / "release"), \
                 contextlib.redirect_stdout(io.StringIO()):
             prepare.prepare(self.pc, self.out, self.nro, **args)
+
+    def test_interactive_paths(self):
+        with patch("builtins.input", side_effect=[f'"{self.pc}"', "", str(self.root)]) as ask:
+            self.assertEqual(prepare.prompt(False), (self.pc, self.root / "Ready-for-SD", None))
+        self.assertIn("Choose the installed PC", ask.call_args_list[0].args[0])
+        self.assertIn("Enter to skip", ask.call_args_list[1].args[0])
+        self.assertIn("Ready-for-SD", ask.call_args_list[2].args[0])
+
+    def test_default_output(self):
+        with patch("sys.argv", ["prepare.py", "--pc", str(self.pc)]), patch.object(prepare, "prepare") as run:
+            self.assertEqual(prepare.main(), 0)
+        self.assertEqual(run.call_args.args[:2], (self.pc, Path("Ready-for-SD")))
+
+    def test_only_english_mod_guide_is_copied(self):
+        docs = self.root / "release/mods"
+        docs.mkdir(parents=True)
+        (docs / "README.txt").write_bytes(b"Mod setup")
+        (docs / "other.txt").write_bytes(b"unrelated")
+        self.build()
+        dst = self.out / "switch/SierraSA/mods"
+        self.assertEqual(list(dst.iterdir()), [dst / "README.txt"])
+        self.assertEqual((dst / "README.txt").read_bytes(), b"Mod setup")
 
     def test_reference_lists(self):
         names = prepare.manifest(prepare.HERE / "pc.sha256", 407)

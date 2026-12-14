@@ -185,13 +185,13 @@ const char *SierraHelp(int screen, int row, bool es, bool second)
     }
     if (screen == SCR_SIERRA_INSTALL) {
         if (second) return es ? "Descomprime el ZIP. Usa TXD, DFF o datos de PC." : "Unzip first. Use PC TXD, DFF or data files.";
-        return es ? "Busca m\230s ejemplos en mods/LEEME.txt." : "See mods/LEEME.txt for examples.";
+        return es ? "Busca m\230s ejemplos en mods/README.txt." : "See mods/README.txt for examples.";
     }
     if (screen == SCR_SIERRA_MODS) {
         if (SierraMods::Blocked() && !SierraMods::Count())
             return second ? "switch/SierraSA/mods/DISABLE" : (es ? "Mods en pausa. Retira este archivo y reinicia el juego." : "Mods bypassed. Remove this file and restart the game.");
         if (!SierraMods::Count())
-            return second ? (es ? "Consulta los ejemplos en mods/LEEME.txt." : "See mods/LEEME.txt for examples.")
+            return second ? (es ? "Consulta los ejemplos en mods/README.txt." : "See mods/README.txt for examples.")
                           : (es ? "A\252n no hay mods compatibles en la tarjeta SD." : "No compatible mods found on the SD card.");
         if (second) {
             if (SierraMods::Blocked()) return es ? "Para aplicar la lista, retira mods/DISABLE y reinicia." : "Remove mods/DISABLE and restart to apply this list.";

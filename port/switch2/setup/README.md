@@ -1,54 +1,55 @@
-# Preparar una tarjeta SD / Prepare an SD card
+# Prepare an SD card for Sierra S2
 
-## Español
+Use the [release ZIP](https://github.com/coldbreathAI/Sierra-S2/releases/latest) and your own clean installation of **San Andreas for PC, classic version 1.0**. Keep both the English and Spanish text files. Setup runs offline and requires Python 3.9 or later.
 
-Necesitas Python 3.9 o posterior, la versión para Switch 2 de Sierra y tu propia instalación limpia de **San Andreas clásico para PC 1.0**, con los textos en inglés y español. Descomprime el ZIP de la versión antes de empezar. El programa funciona sin conexión.
+| Installation | Free space on your computer | Free space on the SD card |
+| --- | ---: | ---: |
+| PC | 6 GB | 6 GB |
+| PC with PS2 HD | 16 GB during conversion | 8 GB |
 
-1. En Windows abre **Preparar.cmd**. Elige la carpeta de PC que contiene `data` y `models`. No hace falta copiar el ejecutable de Windows.
-2. Para jugar con los recursos de PC, responde **No** a la pregunta sobre PS2 HD. Para añadir PS2 HD, responde **Sí** y selecciona tu imagen de disco PAL europeo `SLES_525.41` v2.01. Este paso es opcional. En ambos casos se necesitan los datos de PC.
-3. Elige una carpeta del ordenador donde se pueda crear `Listo-SD`. Reserva 6 GB libres para PC o 16 GB durante la conversión de PS2. Espera al mensaje **Listo**.
-4. Copia la carpeta `Listo-SD/switch` a la raíz de la tarjeta. Reserva 6 GB en la tarjeta para PC u 8 GB con PS2 HD. La ISO se queda en el ordenador.
-5. Con el perfil opcional instalado, elige **Sierra → Estilo visual → PS2 HD**. Cierra el juego por completo y vuelve a abrirlo.
+## Windows
 
-Si ya usabas Sierra, guarda antes una copia de `switch/SierraSA/user`. Para actualizar solo el programa basta con sustituir `switch/SierraSA/SierraSA.nro` y conservar las otras carpetas. El preparador siempre crea una carpeta nueva. Si una comprobación falla, revisa el nombre del archivo indicado y restaura el original de tu instalación limpia. Los mods se añaden después desde `switch/SierraSA/mods`.
+1. Extract the entire release ZIP. Open **Setup.cmd** in the top folder.
+2. Select your installed PC game folder. It should contain `data`, `models`, `audio` and `text`. Setup skips the Windows executable.
+3. Choose **No** to use the PC files alone. To add PS2 HD, choose **Yes** and select your European PAL disc image (`SLES_525.41` v2.01). Both options require the PC files.
+4. Choose a location on your computer outside the game folder. Setup creates a new `Ready-for-SD` folder there. If that folder already exists, choose another location.
+5. Wait for **Ready**. Copy the **`switch`** folder inside `Ready-for-SD` to the root of your SD card. The program should now be at `switch/SierraSA/SierraSA.nro`. Keep your ISO on your computer.
+6. Launch **GTA San Andreas - Sierra S2** from your Switch 2 homebrew launcher. To use the optional disc visuals, choose **Sierra → Visual style → PS2 HD**, close the game completely and launch it again.
 
-## English
+## Updates
 
-Use Python 3.9 or later, the Sierra Switch 2 release and your own clean installation of **classic San Andreas PC 1.0**, including the English and Spanish text files. Extract the release ZIP first. Preparation works offline.
+Back up `switch/SierraSA/user/` before updating. For a program update, replace only `switch/SierraSA/SierraSA.nro` with the one from the release ZIP. Keep your saved games, settings, mods and game data in place.
 
-1. On Windows, open **Preparar.cmd** and choose the installed game folder containing `data` and `models`. You can leave the Windows executable on your PC.
-2. Choose **No** for the PC visuals alone. To add PS2 HD, choose **Yes** and select your European PAL disc image (`SLES_525.41` v2.01). Both choices require PC data.
-3. Pick a location on your computer for the new `Listo-SD` folder. Allow 6 GB for PC or 16 GB during PS2 conversion. Wait for **Ready**.
-4. Copy the `switch` folder inside `Listo-SD` to the root of your card. Allow 6 GB on the card for PC or 8 GB with PS2 HD. Keep the ISO on your computer.
-5. If installed, select **Sierra → Visual style → PS2 HD**, close the game completely and launch it again.
-
-If you already use Sierra, back up `switch/SierraSA/user`. For a program-only update, replace `switch/SierraSA/SierraSA.nro` and keep your other folders. The preparer always creates a fresh folder. If a check fails, restore the named file from your clean installation. Install mods separately in `switch/SierraSA/mods`.
+To add PS2 HD to an existing PC setup, follow steps 1–4 above. When setup finishes, copy `Ready-for-SD/switch/SierraSA/editions/ps2` to `switch/SierraSA/editions/ps2` on your SD card.
 
 ## Terminal
 
-Desde la raíz del proyecto / From the project root
+Run these commands from the root of the extracted release. Windows users can substitute `py -3` for `python3`. If you omit the arguments, the script prompts for paths.
+
+### PC
 
 ```sh
-python3 -B port/switch2/setup/prepare.py --pc "/path/to/GTA San Andreas" --out "Listo-SD"
+python3 -B port/switch2/setup/prepare.py --pc "/path/to/GTA San Andreas" --out "Ready-for-SD"
 ```
 
-Con PS2 HD / With PS2 HD
+### PC with PS2 HD
 
 ```sh
-python3 -B port/switch2/setup/prepare.py --pc "/path/to/GTA San Andreas" --ps2 "/path/to/disc.iso" --out "Listo-SD-HD"
+python3 -B port/switch2/setup/prepare.py --pc "/path/to/GTA San Andreas" --ps2 "/path/to/disc.iso" --out "Ready-for-SD"
 ```
 
-En Windows puedes usar `py -3` en lugar de `python3`. Sin argumentos el asistente pide las rutas. Desde el código fuente indica tu compilación con `--nro build-sierra/switch/SierraSA/SierraSA.nro`. Para PS2 HD se necesita Sierra RW en `port/switch2/convert` o su ruta con `--converter`. En Linux da permiso de ejecución con `chmod +x port/switch2/convert/sierra-rw` si se perdió al descomprimir.
+Each command creates a new output folder. Copy the resulting `switch` folder to the root of your SD card.
 
-Windows users can substitute `py -3` for `python3`. Without arguments the script prompts for paths. Source builds can use `--nro build-sierra/switch/SierraSA/SierraSA.nro`. PS2 HD requires Sierra RW in `port/switch2/convert` or a path passed with `--converter`. On Linux, run `chmod +x port/switch2/convert/sierra-rw` if extraction dropped its executable flag.
+The release includes Sierra RW for the PS2 HD conversion. On Linux, run `chmod +x port/switch2/convert/sierra-rw` if extraction dropped the executable flag. For a local build, use `--nro build-sierra/switch/SierraSA/SierraSA.nro` and pass the converter path with `--converter` if needed.
 
-## Comprobaciones / Checks
+## File checks
 
-`pc.sha256` y `ps2-input.sha256` contienen nombres y huellas SHA-256. Se verifican 407 archivos de referencia de PC, de los que cinco son opcionales, y ocho recursos del disco si se solicita PS2 HD. Los archivos adicionales de la instalación se omiten. Mantén en privado las carpetas que genera el programa.
+`pc.sha256` and `ps2-input.sha256` list filenames and SHA-256 hashes. Setup checks 407 reference PC files, five of them optional, and eight disc resources if you choose PS2 HD. It skips unrelated files. If verification fails, check your game edition and restore the named file from your clean installation. Install mods separately in `switch/SierraSA/mods/`.
 
-`pc.sha256` and `ps2-input.sha256` contain filenames and SHA-256 hashes. The preparer checks 407 reference PC files, five of them optional, and eight disc resources if PS2 HD is requested. It skips unrelated files. Keep generated folders private.
+Keep the generated folder private. It contains files from your copy of the game.
+
+Run the setup tests without game files using the following command.
 
 ```sh
 python3 -B port/switch2/setup/test_prepare.py
 ```
-

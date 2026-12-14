@@ -1,83 +1,102 @@
 <p align="center"><img src="port/switch/icon.jpg" width="116" alt="Sierra S2"></p>
 <h1 align="center">Sierra S2</h1>
-<p align="center">San Andreas clásico en Nintendo Switch 2 · Adaptación de starina988</p>
-<p align="center"><a href="https://github.com/coldbreathAI/Sierra-S2/releases/latest">Descargar la última versión</a> · <a href="docs/EN.md">English guide</a> · <a href="docs/BUILD.md">Build from source</a></p>
+<p align="center">Grand Theft Auto: San Andreas for Nintendo Switch 2 · Port by starina988</p>
+<p align="center"><a href="https://github.com/coldbreathAI/Sierra-S2/releases/latest"><strong>Download the latest release</strong></a> · <a href="#install-on-windows">Install</a> · <a href="#update-an-existing-installation">Update</a> · <a href="docs/MODS.md">Mods</a> · <a href="docs/BUILD.md">Build from source</a></p>
 
-Sierra S2 es un port nativo ARM64 de la versión clásica de PC para Nintendo Switch 2. Usa el motor de PC con tres estilos visuales, los botones de PS2 por posición y una cámara de respuesta progresiva. Los textos y las opciones de Sierra están en español e inglés.
+Sierra S2 runs the classic PC version of San Andreas natively on Nintendo Switch 2. It features PS2-style controls, a smoother right-stick camera, optional PS2 visuals and an in-game mod manager.
 
-**Necesitas tu propia instalación de San Andreas para PC, edición clásica 1.0.** El juego y sus recursos no se distribuyen aquí. La edición Definitive Edition, una ISO de PS2 por sí sola o un ejecutable de Windows suelto no sirven para preparar el port.
+**You need your own clean installation of San Andreas for PC, classic version 1.0.** The download contains the port and setup tools. You supply the game files. The Definitive Edition is incompatible. A PS2 disc or a Windows executable alone is insufficient.
 
-## Empezar en Windows
+## What you need
 
-1. Necesitas una Switch 2 que ya pueda ejecutar aplicaciones homebrew NRO para Switch 2, una SD y [Python 3.9 o posterior](https://www.python.org/downloads/windows/) en el PC. Usa el instalador normal de Python con Tcl/Tk.
-2. En [Releases](https://github.com/coldbreathAI/Sierra-S2/releases/latest) descarga **Sierra-S2-0.4.0.zip** y descomprímelo. Los enlaces *Source code* son para compilar.
-3. Abre **Preparar.cmd** en la carpeta principal. Selecciona la carpeta de tu juego de PC que contiene `data`, `models`, `audio` y `text`. Se necesitan los textos originales en inglés y español.
-4. Si quieres los recursos gráficos de PS2 HD, elige tu ISO europea PAL **SLES_525.41 v2.01**. Puedes omitirla. Elige dónde crear la carpeta nueva `Listo-SD` y espera a que el asistente confirme que ha terminado.
-5. Copia **la carpeta `switch` de `Listo-SD`** a la raíz de la tarjeta y abre **GTA San Andreas - Sierra S2** desde tu lanzador. La ruta final del programa debe ser `switch/SierraSA/SierraSA.nro`.
+- A Nintendo Switch 2 that can already run Switch 2 homebrew applications (`.nro` files) and a compatible SD card.
+- The PC game folder, including both `text/american.gxt` and `text/spanish.gxt`, even if you only play in English.
+- A computer with [Python 3.9 or later](https://www.python.org/downloads/). The Windows setup wizard uses Tcl/Tk, included with the standard Python installer.
+- **Optional for PS2 HD** — an ISO of your own European PAL disc (`SLES_525.41`, version 2.01). You can add this later.
 
-| Instalación | Espacio libre en el ordenador | Espacio libre en la SD |
+| Installation | Free space on your computer | Free space on the SD card |
 |---|---:|---:|
-| PC | 6 GB | 6 GB |
-| PC y PS2 HD | 16 GB durante la conversión | 8 GB |
+| PC game files | 6 GB | 6 GB |
+| PC game files and PS2 HD | 16 GB during conversion | 8 GB |
 
-El asistente trabaja localmente. Comprueba los datos por SHA-256, omite programas de Windows y evita sobrescribir una carpeta existente. No copies el archivo ISO a la SD. Consulta la [guía del asistente para Linux o terminal](port/switch2/setup/README.md).
+## Install on Windows
 
-### Ya tengo Sierra
+1. Open the [latest release](https://github.com/coldbreathAI/Sierra-S2/releases/latest). Under **Assets**, download the ZIP whose name starts with **Sierra-S2-**. GitHub's *Source code* archives are for developers.
+2. Extract the entire ZIP. Open **`Setup.cmd`** in the top folder.
+3. Select the PC game folder containing `audio`, `data`, `models` and `text`. When asked about PS2 HD, choose **No** to use PC assets or **Yes** to select your PS2 ISO.
+4. Choose a location on your computer outside the game folder. Setup creates a new `Ready-for-SD` folder there. Wait for verification and any conversion to finish.
+5. Copy **the `switch` folder inside `Ready-for-SD`** to the root of your SD card. Check that the program is at `switch/SierraSA/SierraSA.nro`.
+6. Open **GTA San Andreas - Sierra S2** in your homebrew launcher. New installations start in English. You can switch to Spanish under **Options → Language**.
 
-Cierra el juego, haz una copia de `switch/SierraSA/user/` y sustituye **solo** `switch/SierraSA/SierraSA.nro` por el de la nueva versión. Conserva `user`, `mods`, `editions` y los datos de PC. Los guardados y los ajustes siguen en la misma ubicación. Si vas a añadir PS2 HD por primera vez, prepara otra carpeta en el PC y copia también `editions/ps2` a `switch/SierraSA/editions/ps2`.
+Setup checks file contents locally using SHA-256. It leaves the ISO and Windows programs on your computer. Keep your prepared folder private.
 
-## Jugar
+**Using Linux or the command line?** Follow the [setup guide](port/switch2/setup/README.md).
 
-En el menú principal y en pausa, abre **Sierra**.
+## Update an existing installation
 
-| Opción | Uso |
+Close the game and back up `switch/SierraSA/user/`. Replace only **`switch/SierraSA/SierraSA.nro`** with the file at the same path in the new release ZIP. Keep your PC files and the `user`, `mods` and `editions` folders.
+
+To add PS2 HD for the first time, run setup with your PC installation and ISO. Also copy `Ready-for-SD/switch/SierraSA/editions/ps2` to `switch/SierraSA/editions/ps2` on your SD card.
+
+## Choose a visual style
+
+Open **Sierra → Visual style** from the main menu or pause menu. Use left and right to switch styles. If the game asks for a restart, quit completely and reopen it.
+
+| Style | What changes |
 |---|---|
-| Estilo visual | **PC** conserva el color de ordenador. **Sierra** añade calidez. **PS2 HD** incorpora recursos de tu disco al motor de PC. Cierra y vuelve a abrir el juego cuando aparezca el aviso. |
-| Correcciones | Cuatro ajustes integrados de SilentPatch. Se aplican al instante y son independientes de los mods. |
-| Mods y texturas | Sigue la guía de instalación o activa tus paquetes con A. Reinicia para aplicarlos. |
-| Vídeos de inicio | Permite saltar los vídeos de presentación. |
-| Filtro de PS2 | **Clásico** suaviza la imagen. **Nítido** conserva los tonos y alinea las capas de color. |
-| Controles PS2 | Consulta las acciones a pie o en coche con izquierda y derecha. |
+| **PC** | Original PC colours and assets. |
+| **Sierra** | Warmer lighting and softer contrast. |
+| **PS2** | A PS2-style colour filter on PC assets when you skip disc conversion. |
+| **PS2 HD** | Replaces the PS2 option when converted assets are available. Uses models, textures and lighting from your disc, with PC assets filling any gaps. |
 
-Sin disco instalado, **PS2** usa el filtro sobre la edición de PC. Con **PS2 HD** se adaptan 15.005 modelos, 31.928 texturas y 184 muestras de iluminación. La salida es de 1920 × 1080. Hay diferencias en reflejos, filtrado y materiales respecto al hardware original.
+The supported disc provides 15,005 models, 31,928 textures and 184 lighting samples for PS2 HD. Sierra renders at 1920 × 1080 using the PC engine. Reflections, filtering and materials can differ from original PS2 hardware.
 
-### Botones de Switch 2
+Under **Sierra → PS2 filter**, choose **Classic** for a softer picture or **Sharp** to align the colour layers while retaining the amber tint. **Intro movies** lets you skip the startup videos independently of in-game cutscenes.
 
-Los botones siguen las posiciones físicas del [mando original de PS2](https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/manuals/en_us/GTATrilogy_GTASA_PS2_Manual_M01.pdf#page=3). En menús, **A acepta** y **B vuelve**.
+## Controls
 
-| Botón | A pie | En coche |
+In menus, **A confirms** and **B goes back**. Gameplay buttons follow the physical positions on the [original PS2 controller](https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/manuals/en_us/GTATrilogy_GTASA_PS2_Manual_M01.pdf#page=3). Open **Sierra → PS2 controls** and press left or right to switch between the two layouts.
+
+| Switch 2 button | On foot | In a car |
 |---|---|---|
-| B | Correr | Acelerar |
-| Y | Saltar | Frenar y marcha atrás |
-| X | Entrar | Salir |
-| A | Atacar | Acción del vehículo |
-| L | Centrar cámara o consultar estadísticas | Acción secundaria |
-| R | Fijar objetivo | Freno de mano |
-| ZL / ZR | Cambiar de arma | Mirar a los lados, ambos para mirar atrás |
-| Pulsar stick izquierdo | Agacharse | Claxon |
-| Pulsar stick derecho | Mirar atrás | Misión especial |
-| − / + | Cambiar vista / pausa | Cambiar vista / pausa |
+| B | Sprint | Accelerate |
+| Y | Jump | Brake and reverse |
+| X | Enter a vehicle | Exit the vehicle |
+| A | Attack | Vehicle action |
+| L | Centre the camera or check stats | Secondary action |
+| R | Lock on | Handbrake |
+| ZL / ZR | Cycle weapons | Look left or right. Hold both to look back. |
+| Press left stick | Crouch | Horn |
+| Press right stick | Look back | Special mission |
+| Minus / Plus | Change view / pause | Change view / pause |
 
-El stick derecho responde con más precisión al empezar a girar. Se conserva la sensibilidad configurada. El mapa anterior de fábrica se actualiza al conectar el mando. Si personalizaste botones, se respetan. Para activar el esquema nuevo en ese caso, ve a **Opciones → Config. controles → Restablecer predeterminados**. Esto reemplaza la configuración personalizada.
+Move the right stick slightly for fine adjustments or further for faster turns. Sierra keeps your sensitivity setting. When a controller connects, Sierra updates the old default layout automatically and preserves custom bindings. To replace custom bindings, choose **Options → Controller Setup → Restore Defaults**.
 
-### Qué corrige SilentPatch
+## Game fixes and mods
 
-- **Título de misión** mantiene la duración del nombre al cambiar de resolución.
-- **Resultado de misión** ajusta cuánto tiempo se muestra el resultado.
-- **Avisos de ayuda** permite leerlos al terminar una misión.
-- **Cursor del mapa** adapta el grosor y los límites a la pantalla.
+**Sierra → Game fixes** includes four individually selectable fixes adapted from [SilentPatch](https://github.com/CookiePLMonster/SilentPatch). Changes take effect immediately.
 
-Son cuatro correcciones adaptadas al código nativo. Puedes activar cada una por separado. El límite de mods es independiente. Lee [cómo instalar un mod](docs/MODS.md) para ver ejemplos, prioridades y recuperación.
+| Option | Effect |
+|---|---|
+| Mission title timing | Keeps titles visible for the same duration at every resolution. |
+| Mission result timing | Restores the original duration of the mission result message. |
+| Help on completion | Keeps help messages visible when a mission ends. |
+| Map cursor | Scales the cursor and keeps it within the map. |
 
-## Si algo falla
+**Sierra → Mods and textures** manages community packs separately. Place each unpacked mod in its own folder under `switch/SierraSA/mods/`, select it with **A** and restart the game. See the [mod guide](docs/MODS.md) for a worked example, file formats, load order and recovery.
 
-- **Falta un archivo o no coincide su huella.** Comprueba la edición y restaura el archivo indicado desde tu instalación limpia. Aplica los mods después de preparar la SD.
-- **No aparece PS2 HD.** Comprueba que `editions/ps2` contiene `models` y `data`. Revisa si hay un archivo `mods/DISABLE`. Guarda la partida y vuelve a abrir el juego.
-- **El juego se cierra al añadir un paquete.** Crea un archivo vacío `switch/SierraSA/mods/DISABLE` y reinicia. Desactiva los mods problemáticos y retira el archivo cuando hayas cerrado el juego.
-- **Informar de un problema.** Indica la versión de Sierra, el perfil visual, el tipo de mando y los pasos para reproducirlo en [Issues](https://github.com/coldbreathAI/Sierra-S2/issues). Revisa `user/sierra.log` y comparte solo el fragmento necesario tras retirar datos personales. No adjuntes recursos del juego.
+## Troubleshooting
 
-## Proyecto
+| Problem | What to check |
+|---|---|
+| Setup reports a missing file or checksum mismatch | Confirm you have classic PC 1.0. Restore the named file from your clean installation and apply mods after setup. |
+| PS2 HD is missing | Check for `models` and `data` inside `switch/SierraSA/editions/ps2/`. A file named `mods/DISABLE` also pauses PS2 HD. Restart after making changes. |
+| The game stops launching after adding a mod | With the game closed, create an empty file named `switch/SierraSA/mods/DISABLE` with no extension. Follow the [recovery steps](docs/MODS.md#recover-after-a-crash). |
 
-[Compilación y pruebas](docs/BUILD.md) · [Créditos](CREDITS.md) · [Avisos](NOTICE.md) · [GPL v3](LICENSE)
+For other problems, [open an issue](https://github.com/coldbreathAI/Sierra-S2/issues) with your Sierra version, visual style, controller and steps to reproduce the problem. Share only relevant lines from `switch/SierraSA/user/sierra.log` after removing personal details. Keep game files and saves private.
 
-Basado en CarlNX y [sa_modern](https://github.com/Almamu/sa_modern). Proyecto independiente y sin afiliación con Rockstar Games, Take-Two Interactive, Sony o Nintendo. Las licencias del código no cubren los datos comerciales del juego.
+## Project
+
+[Build and test](docs/BUILD.md) · [Credits](CREDITS.md) · [Notices](NOTICE.md) · [GPL v3](LICENSE)
+
+Sierra S2 builds on CarlNX and [sa_modern](https://github.com/Almamu/sa_modern). This independent project has no affiliation with Rockstar Games, Take-Two Interactive, Sony or Nintendo. The code licences do not cover the commercial game data.

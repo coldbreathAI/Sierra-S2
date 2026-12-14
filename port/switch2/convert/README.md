@@ -1,47 +1,67 @@
 # Sierra RW
 
-Conversor local para archivos RenderWare de una edición PS2 de San Andreas. Se ejecuta en PC, fuera de la consola y del juego. La carpeta incluye fuentes de la herramienta y sus dependencias. Los ejemplos de prueba se generan durante la compilación.
+Sierra RW converts individual RenderWare assets from the PS2 edition of San Andreas into PC-compatible files. It runs locally on your computer. For a full PS2 HD installation, use the [SD setup tool](../setup/README.md), which handles the disc image and runs this converter for you.
 
-## Uso
+## Convert a single asset
 
-Indica un solo archivo de entrada y una ruta de salida nueva con la misma extensión. El directorio de destino debe existir.
+Pass one input file and an unused output path with the same extension. The destination directory must already exist.
 
 ```sh
-./sierra-rw entrada.txd salida.txd
-./sierra-rw entrada.dff salida.dff
+./sierra-rw input.txd output.txd
+./sierra-rw input.dff output.dff
 ```
 
-En PowerShell usa `.\sierra-rw.exe` con los mismos argumentos. El programa devuelve 0 al completar la conversión y un valor distinto de 0 en caso de error. El importador debe verificar el código de salida antes de publicar cada archivo. Un aviso sobre coordenadas UV corregidas es compatible con el código 0.
+In PowerShell, use `.\sierra-rw.exe` with the same arguments. A zero exit code indicates success. A warning about repaired UV coordinates can accompany a successful conversion. Importers must check the exit code before accepting an output file.
 
-La herramienta se limita a activos locales de confianza y un único archivo por proceso. El código de terceros tiene aserciones y puede abortar ante datos dañados. Descarta los archivos rechazados. Conserva los originales para poder restaurarlos. Los archivos IMG, las ISO y las carpetas completas requieren un importador externo.
+Use trusted local files and run each conversion in a separate process. Third-party libraries use assertions and may abort on corrupt input. Discard rejected outputs and keep your originals. For an IMG archive, an ISO or a directory of assets, use an importer that feeds one file at a time to Sierra RW.
 
-## Qué convierte
+## Supported formats
 
-- TXD con dispositivo PS2 o sin especificar, firma nativa PS2 por textura y transferencias GIF de versión 2. Admite índices de 4 u 8 bits y RGBA de 32 bits. Lee la paleta, recompone los píxeles desde el diseño PS2 y adapta el alfa. El destino es TXD de dispositivo 2, plataforma 9 y formato A8R8G8B8. Conserva nombres, máscaras y filtros. Regenera los niveles mip necesarios a partir del nivel principal usando colores ponderados por alfa. El resultado puede ocupar más espacio.
-- DFF con geometría nativa PS2. Desinstancia los datos nativos y conserva la geometría independiente de plataforma. Admite diccionarios UV iniciales y varios clumps. Traduce los identificadores de renderizado de edificios y vehículos y asigna los equivalentes de skin y MatFX. Los clumps ya genéricos que superan la validación se mantienen. Comprueba los límites de los bloques, las referencias de mallas y materiales, las posiciones y los índices de triángulos. Las coordenadas UV no finitas en geometría desinstanciada se sustituyen por el origen de la textura.
-- Se permite relleno de sector al final de las entradas IMG. Los resultados se vuelven a leer en memoria con la plataforma D3D9 antes de abrir el destino. Hay un límite de 256 MiB por recurso y por bloque de memoria de RW. La validación no garantiza la equivalencia del renderizado de todos los efectos de PS2 ni el funcionamiento del juego en consola.
+### TXD texture dictionaries
 
-## Compilación y pruebas
+The converter accepts dictionaries with a PS2 or unspecified device ID. Each texture needs the PS2 native signature and version 2 GIF transfers. Supported formats include 4-bit and 8-bit indexed textures and 32-bit RGBA.
 
-Probado en Ubuntu 24.04 x86-64 con Bash, GCC y G++ 13, CMake, Ninja, GNU tar, gzip y Python 3. Para generar el ejecutable de Windows se necesitan también los compiladores MinGW-w64 x86-64 POSIX de GCC y G++ 13. Desde esta carpeta, con las dependencias de sistema instaladas, la compilación funciona sin conexión.
+Sierra RW reads the palette, reconstructs the PS2 pixel layout and converts alpha values. Output uses device 2, platform 9 and A8R8G8B8 pixels. The converter keeps names, masks and filters. It rebuilds the required mip levels from the base image using alpha-weighted colours. The result can be larger than the input.
+
+### DFF models
+
+Sierra RW converts native PS2 geometry to platform-independent geometry. It supports a leading UV dictionary and multiple clumps. It translates building and vehicle rendering IDs, maps skin and MatFX pipelines and preserves generic clumps that pass validation.
+
+Checks cover chunk boundaries, mesh and material references, vertex positions and triangle indices. During conversion, the tool replaces non-finite UV coordinates in unpacked geometry with the texture origin.
+
+### Limits
+
+An IMG entry can include trailing sector padding. Before opening the output path, Sierra RW reads the converted asset back in memory using the D3D9 platform. Each asset and each RenderWare memory block has a 256 MiB limit. Some PS2 effects may render differently. Testing the result in the game still requires a separate run.
+
+## Build and test
+
+The tested Linux environment was Ubuntu 24.04 x86-64 with Bash, GCC and G++ 13, CMake, Ninja, GNU tar, gzip and Python 3. Building the Windows executable also requires the x86-64 POSIX variants of MinGW-w64 GCC and G++ 13. Once installed, the build runs offline. Run these commands from this directory.
 
 ```sh
 bash build.sh linux ./out
 bash build.sh windows ./out
 ```
 
-Cada ejecución usa un directorio temporal independiente y reemplaza el ejecutable de su plataforma en el destino de compilación. Se puede ajustar el paralelismo mediante la variable de entorno `JOBS`. El destino Linux ejecuta automáticamente `test.cpp` y `test_cli.py`. Las pruebas crean una malla triangular con color y coordenadas UV, además de patrones de 4, 8 y 32 bits. Verifican los píxeles BGRA, las transparencias, los mipmaps, los datos de vértices, las coordenadas inválidas, el rechazo de plataformas incorrectas o entradas truncadas, la conservación de archivos existentes y las entradas de varios clumps.
+Each build uses a temporary directory and replaces the corresponding executable in the output directory. Set `JOBS` to change the number of parallel build jobs.
 
-## Comprobaciones de esta edición
+The Linux build automatically runs [test.cpp](test.cpp) and [test_cli.py](test_cli.py). The tests generate a coloured triangle mesh with UV coordinates and 4-bit, 8-bit and 32-bit texture patterns. They check BGRA pixels, transparency, mipmaps, vertex data, invalid coordinates, multiple clumps, unsupported platforms, truncated input and protection of existing output files.
 
-Se procesaron dos veces los 19.191 recursos de la muestra local de la edición europea. Se aceptaron los 4.016 TXD, incluidos 38 externos, y 15.173 de 15.175 DFF. Los 19.189 resultados fueron idénticos entre ambas pasadas en Linux. Dos entradas genéricas de player.img, `mohican.dff` y `shirt.dff`, tienen límites de clump incoherentes y se rechazan. El importador puede conservar los recursos originales de PC para esas entradas. Se corrigieron siete pares UV entre `cscamera.dff`, `gb_foodwrap01.dff` y `gb_foodwrap04.dff`. Siete muestras representativas produjeron archivos idénticos entre Windows x64 y Linux x86-64.
+## Reference conversion results
 
-## Fuentes y licencias
+Two Linux passes over the European disc sample processed 19,191 source assets each. All 19,189 accepted outputs matched byte for byte between passes. These are individual converter results before the game's additional compatibility checks.
 
-El conversor independiente y sus pruebas se ofrecen bajo GPL-3.0-o-posterior. Consulta `COPYING`. Mantén los avisos y el código fuente junto a la herramienta al redistribuirla.
+| Input | Result |
+|---|---|
+| TXD | All 4,016 passed, including 38 external dictionaries. |
+| DFF | 15,173 of 15,175 passed. The generic `player.img` entries `mohican.dff` and `shirt.dff` had inconsistent clump boundaries. Importers can keep the original PC models for these entries. |
+| UV repairs | The converter repaired seven UV pairs across `cscamera.dff`, `gb_foodwrap01.dff` and `gb_foodwrap04.dff`. |
+| Cross-platform check | Seven representative samples produced identical files on Windows x64 and Linux x86-64. |
 
-El archivo `sources.tar.gz` contiene las partes utilizadas de dos repositorios de aap, con sus respectivas declaraciones de licencia y avisos originales.
+## Sources and licences
 
-- [librw](https://github.com/aap/librw/tree/18532c2e13efbc1aa43f0b00b4459831f9414de0), MIT, copyright 2014 aap. Consulta `LICENSE-librw` y las cabeceras de los componentes incluidos, entre ellos LodePNG.
-- [librwgta](https://github.com/aap/librwgta/tree/eb06ee545af46298696532b6f394cf83ac1337c3), complementos de aap bajo la opción GPL declarada por el autor en `librwgta/README.md`. El conversor compila gtaplg, rsps2 y rsxbox para resolver los complementos registrados.
+Sierra RW and its tests use GPL-3.0-or-later. See [COPYING](COPYING). Keep the source code and notices with the converter when redistributing it.
 
+[sources.tar.gz](sources.tar.gz) contains the required portions of two repositories by aap, including their original notices and licence declarations.
+
+- [librw](https://github.com/aap/librw/tree/18532c2e13efbc1aa43f0b00b4459831f9414de0) uses the MIT licence, copyright 2014 aap. See [LICENSE-librw](LICENSE-librw) and individual component headers, including LodePNG.
+- [librwgta](https://github.com/aap/librwgta/tree/eb06ee545af46298696532b6f394cf83ac1337c3) provides aap's plug-ins under the GPL option described in `librwgta/README.md`. The converter compiles `gtaplg`, `rsps2` and `rsxbox` to resolve registered plug-ins.

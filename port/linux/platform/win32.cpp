@@ -457,7 +457,7 @@ BOOL WINAPI MoveFileExA(LPCSTR from, LPCSTR to, DWORD flags)
         return TRUE;
     const int err = errno;
     lastError = FromErrno(err);
-    PortSwitchLog("[FS] No se pudo guardar %s (errno=%d: %s)", target.c_str(), err, strerror(err));
+    PortSwitchLog("[FS] Could not save %s (errno=%d: %s)", target.c_str(), err, strerror(err));
     return FALSE;
 #else
     if (flags & MOVEFILE_WRITE_THROUGH) {

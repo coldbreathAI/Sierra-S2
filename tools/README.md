@@ -1,4 +1,6 @@
-# tools/
+# Development tools
+
+For Nintendo Switch 2, follow the [Sierra S2 build guide](../docs/BUILD.md). This directory also contains upstream utilities for other platforms. Some of them require files from the original development tree.
 
 Every tool is run from the repository's root as `python3 tools/<name>`. Only the first group is needed to build the
 game: the rest are for working on the code and for the project's upkeep.
@@ -15,7 +17,7 @@ everything those import or run in turn. Besides these the Windows builds need Py
 
 | Tool | What it does |
 |---|---|
-| `windows.py` | The Windows exes, x86 and x64: ide/vs2025's Normal units compiled by MSVC's cl and linked by link with the Windows SDK, the renderers and the resources, into `build/windows-<arch>/gta_sa.exe` with its PDB, symbols file and DLLs ([ide/README.md](../ide/README.md)) |
+| `windows.py` | The Windows exes, x86 and x64: ide/vs2025's Normal units compiled by MSVC's cl and linked by link with the Windows SDK, the renderers and the resources, into `build/windows-<arch>/gta_sa.exe` with its PDB, symbols file and DLLs (requires the upstream Visual Studio project) |
 | `windows_libs.py` | The Windows builds' prebuilt libraries (D3DX, OpenAL Soft, FFmpeg), downloaded from their publishers and checked against their sha256s into `build/windows-libs/`; the IDE build reads them there too |
 | `windowsrender.py` | `windows.py`'s renderers: RWMBR's OpenGL and Vulkan sets compiled beside PC's D3D9 driver, their shared names prefixed per set in the objects' COFF symbol tables and dispatched through a generated MASM table (#4688, #4724) |
 | `vkspirv.py` | `windowsrender.py`'s SPIR-V table for the Vulkan renderer, compiled on the host with glslc for every shader flag set the port can ask for (`reachable()`, #4728) and those `port/windows/renderer/vulkan-shaders.txt` adds (`--merge`, `--check`) |

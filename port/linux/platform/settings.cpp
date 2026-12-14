@@ -233,7 +233,7 @@ void EnsureSwitchLogLocked()
     gSwitchLogFile = fopen(logPath.c_str(), "w");
     if (gSwitchLogFile) {
         setvbuf(gSwitchLogFile, NULL, _IOLBF, 0);
-        fprintf(gSwitchLogFile, "[00:00.000] === Sierra S2 0.4.0-es ===\n");
+        fprintf(gSwitchLogFile, "[00:00.000] === Sierra S2 0.4.1 ===\n");
         fflush(gSwitchLogFile);
     }
 }

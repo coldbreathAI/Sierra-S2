@@ -408,7 +408,7 @@ bool PortSelectDataDirectory(int *argc, char **argv)
     for (unsigned i = 0; i < sizeof(required) / sizeof(*required); ++i) {
         struct stat file;
         if (stat(ResolvePath(required[i]).c_str(), &file) != 0 || file.st_size <= 0) {
-            fprintf(stderr, "Sierra: falta %s\n", required[i]);
+            fprintf(stderr, "Sierra: missing file %s\n", required[i]);
             SierraMissingFile(required[i]);
             return false;
         }
