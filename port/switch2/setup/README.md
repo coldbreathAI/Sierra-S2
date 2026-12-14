@@ -1,11 +1,13 @@
 # Prepare an SD card for Sierra S2
 
-Use the [release ZIP](https://github.com/coldbreathAI/Sierra-S2/releases/latest) and your own clean installation of **San Andreas for PC, classic version 1.0**. Keep both the English and Spanish text files. Setup runs offline and requires Python 3.9 or later.
+Use the [v0.4.1 public beta ZIP](https://github.com/coldbreathAI/Sierra-S2/releases/tag/v0.4.1) and your own clean installation of **San Andreas for PC, classic version 1.0**. Keep both the English and Spanish text files. Setup runs offline and requires Python 3.9 or later.
 
 | Installation | Free space on your computer | Free space on the SD card |
 | --- | ---: | ---: |
 | PC | 6 GB | 6 GB |
 | PC with PS2 HD | 16 GB during conversion | 8 GB |
+
+Start with the PC files alone to check that the game launches before adding community packs. PS2 HD is an experimental beta and community mods are in alpha. See the [test results and limitations](../../../docs/TESTING.md).
 
 ## Windows
 

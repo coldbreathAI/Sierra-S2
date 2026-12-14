@@ -1,5 +1,7 @@
 # Sierra RW
 
+**PS2 HD is an experimental beta.** Sierra S2 v0.4.1 supports automatic setup from a European PAL disc image (`SLES_525.41`, version 2.01). The converter tests below check individual files. See the [in-game test coverage](../../../docs/TESTING.md) for the limits of the converted edition.
+
 Sierra RW converts individual RenderWare assets from the PS2 edition of San Andreas into PC-compatible files. It runs locally on your computer. For a full PS2 HD installation, use the [SD setup tool](../setup/README.md), which handles the disc image and runs this converter for you.
 
 ## Convert a single asset

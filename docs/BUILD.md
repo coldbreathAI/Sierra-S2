@@ -4,6 +4,8 @@
 
 These instructions build the native ARM64 homebrew application for Nintendo Switch 2. You can compile the application and run the synthetic tests without game files. To play, [prepare your SD card](../port/switch2/setup/README.md) with your own PC game data.
 
+See [v0.4.1 test results and known limits](TESTING.md) for the distinction between desktop checks and Switch 2 gameplay.
+
 ## Prerequisites
 
 - Linux or WSL with Git, Bash, CMake, Ninja and Python 3.9 or later.
@@ -60,6 +62,16 @@ python3 -B port/switch2/tests/mods/index.py --check /path/to/switch/SierraSA
 ```
 
 Desktop checks cover the menus, virtual controller, mod selection and the PC and PS2 HD loading paths. Camera feel and vehicle controls still need confirmation on physical Switch 2 hardware.
+
+## Check the v0.4.1 download
+
+Download the ZIP and its `.sha256` file from the [release page](https://github.com/coldbreathAI/Sierra-S2/releases/tag/v0.4.1). In the download directory on Linux or WSL, run the following command.
+
+```sh
+sha256sum -c Sierra-S2-0.4.1.zip.sha256
+```
+
+The SHA-256 digest for `switch/SierraSA/SierraSA.nro` inside the ZIP is `830b251f78e6013f4dc54a84fe6fba29a8588a181000071ac386d78bc1c91643`. Local builds with a different compiler, SDK or flags may differ.
 
 ## Source layout
 
