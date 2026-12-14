@@ -1,0 +1,25 @@
+<svg viewBox="0 0 256 256" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <title>Sierra S2</title>
+  <defs>
+    <linearGradient id="evening" x1="0" x2="0.15" y1="0" y2="1">
+      <stop stop-color="#161420"/><stop offset="1" stop-color="#392333"/>
+    </linearGradient>
+    <linearGradient id="sunset" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#ffce76"/><stop offset=".62" stop-color="#ff8143"/><stop offset="1" stop-color="#eb5547"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="128" cy="128" r="104"/></clipPath>
+  </defs>
+  <path fill="url(#evening)" d="M0 0h256v256H0z"/>
+  <g clip-path="url(#disc)">
+    <path fill="url(#sunset)" d="M0 0h256v256H0z"/>
+    <path fill="#d64c49" d="M0 140l43-43 21 17 42-49 23 25 21-16 30 25 14-9 62 47v119H0z"/>
+    <path fill="#863449" d="M0 151l41-31 13 6 46-33 42 21 30-28 19 23 17-11 48 41v117H0z"/>
+    <path fill="#382135" d="M0 158l41-23 23 8 33-16 41 15 34-32 19 11 15-7 50 31v111H0z"/>
+    <path fill="#201925" d="M0 165h256v91H0z"/>
+    <path stroke="#e9624b" stroke-width="2" d="M52 201h150M74 208h108M99 215h58"/>
+  </g>
+  <g transform="translate(30 103) skewX(-11)" fill="#fff6da" stroke="#201925" stroke-width="9" stroke-linejoin="round" paint-order="stroke fill">
+    <path d="M38 0h67v18H49v13h42l10 10v32L91 83H24V65h55V50H37L27 40V10z"/>
+    <path d="M114 0h59l11 11v28l-9 9-39 7v10h48v18h-70V48l9-10 39-7V18h-48z"/>
+  </g>
+</svg>
