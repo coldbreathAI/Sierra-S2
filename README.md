@@ -1,4 +1,4 @@
-<p align="center"><img src="port/switch/icon.jpg" width="116" alt="Sierra S2"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/1c50d641-bf70-4f93-a481-50cee39abb5a" width="128" height="128" alt="Sierra S2 · San Andreas artwork"></p>
 <h1 align="center">Sierra S2</h1>
 <p align="center">Grand Theft Auto: San Andreas for Nintendo Switch 2 · Port by starina988</p>
 <p align="center"><a href="https://github.com/coldbreathAI/Sierra-S2/releases/latest"><strong>Download the latest release</strong></a> · <a href="#install-on-windows">Install</a> · <a href="#update-an-existing-installation">Update</a> · <a href="docs/MODS.md">Mods</a> · <a href="docs/BUILD.md">Build from source</a></p>
@@ -99,4 +99,4 @@ For other problems, [open an issue](https://github.com/coldbreathAI/Sierra-S2/is
 
 [Build and test](docs/BUILD.md) · [Credits](CREDITS.md) · [Notices](NOTICE.md) · [GPL v3](LICENSE)
 
-Sierra S2 builds on CarlNX and [sa_modern](https://github.com/Almamu/sa_modern). This independent project has no affiliation with Rockstar Games, Take-Two Interactive, Sony or Nintendo. The code licences do not cover the commercial game data.
+Sierra S2 builds on CarlNX and [sa_modern](https://github.com/Almamu/sa_modern). This independent project has no affiliation with Rockstar Games, Take-Two Interactive, Sony or Nintendo. The San Andreas illustration shown above is used on GitHub only. The code licences do not cover the artwork or the commercial game data.
